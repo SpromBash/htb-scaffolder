@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.94SVN scan initiated Thu Nov 20 10:00:00 2026 as: nmap -sT -Pn -p- -&#45;min-rate=1000 -oN scans/allports.txt -oX scans/allports.xml 10.129.0.10 -->
+<nmaprun scanner="nmap" args="nmap -sT -Pn -p- -&#45;min-rate=1000 -oN scans/allports.txt -oX scans/allports.xml 10.129.0.10" start="1795082400" startstr="Thu Nov 20 10:00:00 2026" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="65535" services="1-65535"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1795082400" endtime="1795082461"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.129.0.10" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="65532">
+<extrareasons reason="conn-refused" count="65532" proto="tcp" ports="1-21,23-79,81-8079,8081-65535"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="ssh" method="table" conf="3"/></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http" method="table" conf="3"/></port>
+<port protocol="tcp" portid="8080"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="http-proxy" method="table" conf="3"/></port>
+</ports>
+<times srtt="45000" rttvar="5000" to="100000"/>
+</host>
+<runstats><finished time="1795082461" timestr="Thu Nov 20 10:01:01 2026" summary="Nmap done at Thu Nov 20 10:01:01 2026; 1 IP address (1 host up) scanned in 61.02 seconds" elapsed="61.02" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

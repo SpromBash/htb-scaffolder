@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- Typical result when the target is unreachable (VPN down) and -Pn is used:
+     the host is "up" by assumption, every port is filtered. -->
+<nmaprun scanner="nmap" args="nmap -sT -Pn -p- -&#45;min-rate=1000 -oN scans/allports.txt -oX scans/allports.xml 10.129.0.99" start="1795082400" startstr="Thu Nov 20 10:00:00 2026" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="65535" services="1-65535"/>
+<host starttime="1795082400" endtime="1795082531"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.129.0.99" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="65535">
+<extrareasons reason="no-response" count="65535" proto="tcp" ports="1-65535"/>
+</extraports>
+</ports>
+</host>
+<runstats><finished time="1795082531" timestr="Thu Nov 20 10:02:11 2026" summary="Nmap done at Thu Nov 20 10:02:11 2026; 1 IP address (1 host up) scanned in 131.40 seconds" elapsed="131.40" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

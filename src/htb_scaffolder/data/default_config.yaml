@@ -1,0 +1,62 @@
+# htb-scaffolder — default configuration (bundled with the package).
+#
+# To customise, copy this file to ~/.config/htb-scaffolder/config.yaml
+# (or pass --config <file>). Your file only needs the keys you want to change:
+# it is merged on top of these defaults, and profiles are merged by name.
+
+# Base directory; workspaces are created at <output_dir>/<machines_dir>/<name>/
+# "~" is expanded. A relative path is resolved against the current directory.
+output_dir: "."
+machines_dir: machines
+
+# Sub-folders created inside every machine workspace.
+subdirs:
+  - scans
+  - screenshots
+  - notes
+  - exploits
+
+# nmap binary: a name looked up on PATH, or an absolute path.
+nmap_path: nmap
+
+# Console verbosity: DEBUG | INFO | WARNING | ERROR (the log file is always DEBUG).
+log_level: INFO
+
+# Profile used when --profile is not given.
+default_profile: default
+
+# Scan profiles. Each one is a list of phases run in order.
+#   args          nmap arguments (target and output flags are added by the tool;
+#                 -oN/-oX/-oA/-oG are therefore not allowed here).
+#   output        basename for this phase's files: scans/<output>.txt and .xml
+#   {ports}       placeholder replaced by the open ports found by earlier phases.
+#                 A phase that uses it is skipped if no port was found.
+#   requires_root if true and you are not root, the tool refuses to run the
+#                 profile. Otherwise, without root it adds -sT (TCP connect scan).
+profiles:
+  default:
+    description: Full TCP sweep, then -sCV only on the open ports.
+    requires_root: false
+    phases:
+      - name: discovery
+        args: ["-Pn", "-p-", "--min-rate=1000"]
+        output: allports
+      - name: services
+        args: ["-Pn", "-sCV", "-p", "{ports}"]
+        output: initial
+
+  quick:
+    description: Single pass, top 1000 TCP ports with -sCV (faster, less complete).
+    requires_root: false
+    phases:
+      - name: services
+        args: ["-Pn", "-sCV", "--min-rate=1000"]
+        output: initial
+
+  udp:
+    description: Top 100 UDP ports (UDP scanning always needs root).
+    requires_root: true
+    phases:
+      - name: udp
+        args: ["-Pn", "-sU", "--top-ports", "100"]
+        output: udp

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.94SVN scan initiated Thu Nov 20 10:01:02 2026 as: nmap -sT -Pn -sCV -p 22,80 -oN scans/initial.txt -oX scans/initial.xml 10.129.0.10 -->
+<nmaprun scanner="nmap" args="nmap -sT -Pn -sCV -p 22,80 -oN scans/initial.txt -oX scans/initial.xml 10.129.0.10" start="1795082462" startstr="Thu Nov 20 10:01:02 2026" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="2" services="22,80"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1795082462" endtime="1795082471"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.129.0.10" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="ssh" product="OpenSSH" version="7.6p1 Ubuntu 4ubuntu0.7" extrainfo="Ubuntu Linux; protocol 2.0" ostype="Linux" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:7.6p1</cpe><cpe>cpe:/o:linux:linux_kernel</cpe></service><script id="ssh-hostkey" output="&#xa;  2048 17:8b:d4:25:45:2a:20:b8:79:f8:e2:58:d7:8e:79:f4 (RSA)&#xa;  256 e6:0f:1a:f6:32:8a:40:ef:2d:a7:3b:22:d1:c7:14:fa (ECDSA)&#xa;  256 2d:e1:87:41:75:f3:91:54:41:16:b7:2b:80:c6:8f:05 (ED25519)"><table><elem key="type">ssh-rsa</elem><elem key="bits">2048</elem></table></script></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http" product="Apache httpd" version="2.4.29" extrainfo="(Ubuntu)" method="probed" conf="10"><cpe>cpe:/a:apache:http_server:2.4.29</cpe></service><script id="http-title" output="Did not follow redirect to http://thetoppers.htb/"><elem key="redirect_url">http://thetoppers.htb/</elem></script><script id="http-server-header" output="Apache/2.4.29 (Ubuntu)"><elem>Apache/2.4.29 (Ubuntu)</elem></script></port>
+</ports>
+<times srtt="44000" rttvar="4000" to="100000"/>
+</host>
+<runstats><finished time="1795082471" timestr="Thu Nov 20 10:01:11 2026" summary="Nmap done at Thu Nov 20 10:01:11 2026; 1 IP address (1 host up) scanned in 9.31 seconds" elapsed="9.31" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>
