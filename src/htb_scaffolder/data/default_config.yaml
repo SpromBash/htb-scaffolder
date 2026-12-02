@@ -6,7 +6,7 @@
 
 # Base directory; workspaces are created at <output_dir>/<machines_dir>/<name>/
 # "~" is expanded. A relative path is resolved against the current directory.
-output_dir: "."
+output_dir: "~/htb-notes"   # outside any git repo: notes hold real flags/IPs
 machines_dir: machines
 
 # Sub-folders created inside every machine workspace.

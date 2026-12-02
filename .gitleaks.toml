@@ -1,0 +1,32 @@
+# gitleaks config: default rules + Hack The Box data that must never be published.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "htb-flag-braces"
+description = "HTB challenge flag HTB{...}"
+regex = '''HTB\{[^}\s]{3,200}\}'''
+keywords = ["htb{"]
+
+[[rules]]
+id = "htb-flag-hash"
+description = "32-hex flag next to user.txt / root.txt / flag"
+regex = '''(?i)(?:user\.txt|root\.txt|flag)[^\n]{0,40}?\b([a-f0-9]{32})\b'''
+secretGroup = 1
+keywords = ["user.txt", "root.txt", "flag"]
+
+[[rules]]
+id = "htb-lab-ip"
+description = "Real HTB lab IP (use 10.129.x.x in writeups)"
+regex = '''\b10\.(?:10|129)\.\d{1,3}\.\d{1,3}\b'''
+keywords = ["10.10.", "10.129."]
+# The tool's own code, tests and docs use placeholder lab IPs (10.129.0.10...).
+[[rules.allowlists]]
+description = "placeholder IPs in code, fixtures and docs"
+paths = ['''^(?:src|tests)/''', '''^(?:README|CLAUDE)\.md$''']
+
+# Generated machine workspaces are private notes: block them by path, whatever they contain.
+[[rules]]
+id = "htb-machine-notes"
+description = "Private machine workspace (machines/<name>/) must not be committed"
+path = '''(?:^|/)machines/'''

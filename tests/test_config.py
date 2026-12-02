@@ -162,3 +162,10 @@ def test_top_level_must_be_mapping(tmp_path: Path) -> None:
 def test_validation_errors(tmp_path: Path, yaml_text: str, message: str) -> None:
     with pytest.raises(ConfigError, match=re.escape(message)):
         load_config(write(tmp_path / "c.yaml", yaml_text))
+
+
+def test_default_output_dir_is_outside_the_current_directory() -> None:
+    # Workspaces hold real flags/IPs: by default they must not land in the cwd
+    # (which may be a git repository) but in ~/htb-notes.
+    cfg = load_config(search_user_config=False)
+    assert cfg.output_dir == Path.home() / "htb-notes"
