@@ -10,7 +10,7 @@ htb-scaffolder --name Three --ip 10.129.0.10
 ```
 
 ```text
-machines/three/
+~/htb-notes/machines/three/
 ├── README.md              <- writeup skeleton with ports, versions and commands filled in
 ├── htb-scaffolder.log     <- full debug log, including the exact nmap commands
 ├── scans/
@@ -104,10 +104,10 @@ htb-scaffolder --help
 # See the plan first: nothing is created or executed
 htb-scaffolder --name Three --ip 10.129.0.10 --dry-run
 
-# Run it: creates machines/three/ in the current directory
+# Run it: creates ~/htb-notes/machines/three/
 htb-scaffolder --name Three --ip 10.129.0.10
 
-# Keep all machines under ~/htb instead of the current directory
+# Use another base folder (keep it outside any git repository)
 htb-scaffolder -n Three -i 10.129.0.10 --output-dir ~/htb
 
 # Faster single pass (top 1000 ports, -sCV)
@@ -144,7 +144,7 @@ DRY RUN: nothing will be created or executed.
   Profile     default: Full TCP sweep, then -sCV only on the open ports.
   Privileges  not root: TCP connect scan (-sT)
   nmap        /usr/bin/nmap
-  Workspace   /home/kali/htb/machines/three
+  Workspace   /home/kali/htb-notes/machines/three
 
 Commands:
   1. [discovery] nmap -sT -Pn -p- --min-rate=1000 -oN .../scans/allports.txt -oX .../scans/allports.xml 10.129.0.10
@@ -175,7 +175,12 @@ nmap's default SYN scan (`-sS`) needs raw sockets, so it needs root.
 ## The generated README
 
 `machines/<name>/README.md` is your **private working copy**. While you work it
-can contain real data. It follows the htb-writeups skeleton:
+can contain real data.
+
+> **Where notes go.** By default workspaces are created under `~/htb-notes/`, outside
+> any git repository, so real flags, hashes and IPs cannot end up in a commit by
+> accident. If you change `output_dir` or pass `--output-dir`, keep it out of your
+> repos too (this repo also ignores `machines/` and blocks it in its gitleaks config). It follows the htb-writeups skeleton:
 
 - front-matter: `title`, `tags` (OS, difficulty, Starting Point/Retired), `date`,
   `techniques`. The OS tag is pre-filled from nmap's guess and marked "verify";
